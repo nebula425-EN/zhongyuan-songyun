@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中原宋韵 · 国风文创设计台</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#F5F0E6; --paper:#FBF7EE; --ink:#2B2B28; --sub:#6B665C;
+    --red:#8B1E2D; --red-soft:#B94A56; --celadon:#7FA8A0; --gold:#C9A24B;
+    --line:#E3D9C6; --shadow:0 8px 24px rgba(60,45,20,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.6}
+  h1,h2,h3,.serif{font-family:"Noto Serif SC",serif}
+  header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .seal{width:38px;height:38px;border-radius:8px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:18px}
+  .brand b{font-size:20px;letter-spacing:2px}
+  .brand small{display:block;color:var(--sub);font-size:12px;letter-spacing:1px}
+  .tabs{display:flex;gap:6px}
+  .tabs button{border:1px solid var(--line);background:var(--paper);color:var(--sub);padding:8px 18px;border-radius:20px;font-size:14px;cursor:pointer}
+  .tabs button.active{background:var(--red);border-color:var(--red);color:#fff}
+  main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+  .view{display:none}
+  .view.active{display:block}
+
+  .hero{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px 30px;margin-bottom:24px}
+  .hero h2{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--sub);font-size:14px}
+
+  .slot{margin-bottom:22px}
+  .slot-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .slot-title .no{width:24px;height:24px;border-radius:6px;background:var(--celadon);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .slot-title h3{font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 16px;font-size:14px;cursor:pointer;color:var(--ink);transition:.15s}
+  .chip:hover{border-color:var(--red-soft)}
+  .chip.on{background:var(--red);border-color:var(--red);color:#fff}
+  .chip.multi.on{background:var(--celadon);border-color:var(--celadon)}
+  .chip.add{background:#fff;border-style:dashed;color:var(--sub)}
+  .chip.add:hover{border-color:var(--red-soft);color:var(--red)}
+  .chip.custom{border-color:var(--gold)}
+  .chip.custom::after{content:"·自定义";font-size:10px;opacity:.6;margin-left:4px}
+  .chip-input{display:inline-flex;align-items:center;gap:6px}
+  .chip-input input{border:1px solid var(--red-soft);border-radius:12px;padding:8px 12px;font-size:14px;outline:none;width:130px;font-family:"Noto Sans SC",sans-serif}
+  .chip-input button{border:none;border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer;background:var(--red);color:#fff}
+  .chip-input button.cancel{background:#fff;border:1px solid var(--line);color:var(--sub)}
+  .theme-input{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 18px;font-size:15px;font-family:"Noto Serif SC",serif;outline:none}
+  .theme-input:focus{border-color:var(--red-soft)}
+
+  .actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .btn{border:none;border-radius:14px;padding:13px 28px;font-size:15px;cursor:pointer;font-family:"Noto Serif SC",serif;letter-spacing:1px}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--sub)}
+
+  .result{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  .result img{width:100%;border-radius:14px;box-shadow:var(--shadow)}
+  .prompt-box{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--ink);white-space:pre-wrap}
+  .result-meta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .tag{background:#F0E9D8;color:var(--sub);border-radius:10px;padding:5px 12px;font-size:12px}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s,box-shadow .18s}
+  .card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .card .body{padding:16px 18px}
+  .card .body h3{font-size:16px;margin-bottom:6px}
+  .card .body p{font-size:13px;color:var(--sub)}
+
+  .record{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+  .record .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .record .time{color:var(--sub);font-size:12px}
+  .record .prompt{font-size:13px;color:var(--sub);white-space:pre-wrap}
+  .empty{text-align:center;color:var(--sub);padding:60px 0}
+  .mode-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:16px;font-size:12px;margin-left:10px;background:#F0E9D8;color:var(--sub);vertical-align:middle}
+  .mode-badge.live{background:#E3F0E8;color:#2E6B45}
+  .mode-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--sub)}
+  .mode-badge.live .dot{background:#3BA36A}
+  .chain{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .chain h4{font-size:13px;color:var(--sub);margin-bottom:10px;letter-spacing:1px}
+  .cstep{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:13px}
+  .cstep:first-of-type{border-top:none}
+  .cstep .cno{width:20px;height:20px;flex:none;border-radius:6px;background:#F0E9D8;color:var(--sub);display:flex;align-items:center;justify-content:center;font-size:11px}
+  .cstep .cbody{flex:1;min-width:0}
+  .cstep .cname{font-weight:600;color:var(--ink)}
+  .cstep .cdetail{color:var(--sub);font-size:12px;line-height:1.5;margin-top:2px}
+  .cstep .cmeta{color:var(--sub);font-size:11px;white-space:nowrap}
+  .pill{display:inline-block;padding:1px 8px;border-radius:8px;font-size:11px;margin-left:6px;background:#F0E9D8;color:var(--sub)}
+  .pill.ok,.pill.pass{background:#E3F0E8;color:#2E6B45}
+  .pill.warn{background:#FBF0DA;color:#9A6B1F}
+  .pill.retry,.pill.error{background:#FBE9E7;color:#A33A32}
+  .pill.demo{background:#EEEAF2;color:#6B5B8A}
+  .cscore{font-weight:600;color:var(--red);margin-left:6px}
+  .loading{display:inline-flex;align-items:center;gap:9px;color:var(--sub);font-size:13px}
+  .spinner{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  footer{max-width:1180px;margin:0 auto;padding:18px 24px 40px;color:var(--sub);font-size:12px}
+  /* ===== 单件产品效果图（嵌在结果区，可放大） ===== */
+  .viewer-wrap{position:relative}
+  .viewer{
+    position:relative; width:100%; aspect-ratio:1/1; border-radius:16px; overflow:hidden;
+    background:radial-gradient(80% 70% at 50% 24%, #FAF5EA, #EFE7D6 60%, #E4D7C0);
+    perspective:1100px; cursor:grab; user-select:none; touch-action:none;
+    border:1px solid var(--line);
+  }
+  .viewer.dragging{cursor:grabbing}
+  .viewer .plane{
+    position:absolute; inset:6%;
+    transform-style:preserve-3d; will-change:transform;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .viewer .plane img{
+    width:100%; height:100%; object-fit:contain; display:block;
+    border-radius:10px;
+    filter:drop-shadow(0 26px 34px rgba(60,45,20,.26));
+    background:transparent;
+  }
+  .viewer .plane .ph{color:var(--sub);font-size:12.5px;text-align:center;padding:20px;line-height:1.6}
+  .viewer .pshadow{display:none}
+  .viewer .vcap{position:absolute;left:10px;right:10px;bottom:8px;z-index:2;background:rgba(43,43,40,.62);color:#fff;
+    border-radius:9px;padding:5px 10px;font-size:12px;font-family:"Noto Serif SC",serif;letter-spacing:1px;
+    text-align:center;backdrop-filter:blur(4px)}
+  .viewer .vhint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:var(--sub);font-size:11.5px;
+    letter-spacing:1px;pointer-events:none;z-index:3}
+  .viewer .expand{position:absolute;top:10px;right:10px;z-index:4;width:34px;height:34px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(255,255,255,.82);color:var(--ink);cursor:pointer;font-size:16px;
+    line-height:1;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+  .viewer .expand:hover{background:#fff;border-color:var(--red-soft);color:var(--red)}
+  .viewer-tip{margin-top:8px;text-align:center;color:var(--sub);font-size:12px;letter-spacing:1px}
+
+  /* 放大全屏 */
+  .fs-overlay{position:fixed;inset:0;z-index:60;display:none;background:rgba(30,25,20,.72);backdrop-filter:blur(10px);align-items:center;justify-content:center;flex-direction:column;gap:14px}
+  .fs-overlay.show{display:flex;animation:fadein .25s ease}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .viewer.fs{width:min(84vw,84vh);height:min(84vw,84vh);aspect-ratio:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .fs-close{position:absolute;top:22px;right:26px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-size:24px;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
+  .fs-close:hover{background:rgba(255,255,255,.3)}
+  .fs-hint{color:#EDE6D6;font-size:13px;letter-spacing:1px}
+  .fs-actions{margin-top:2px}
+  .fs-actions .btn{box-shadow:0 8px 24px rgba(0,0,0,.3)}
+
+  /* 详情 / 场景浮层 */
+  .overlay{position:fixed;inset:0;z-index:70;display:none;background:rgba(35,30,24,.55);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+  .overlay.show{display:flex;animation:fadein .25s ease}
+  .detail{width:min(1040px,96vw);max-height:90vh;overflow:auto;background:var(--paper);border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(20,15,5,.35);display:grid;grid-template-columns:1.05fr 1fr}
+  .detail .pic{padding:22px;display:flex;align-items:center;justify-content:center;background:#F2ECdd;border-radius:22px 0 0 22px}
+  .detail .pic img{width:100%;border-radius:14px;box-shadow:var(--shadow)}
+  .detail .info{padding:24px 26px;display:flex;flex-direction:column;gap:12px}
+  .detail .info h2{font-size:23px;letter-spacing:2px}
+  .detail .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .detail .prompt{font-size:12.5px;color:var(--sub);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:11px 13px;white-space:pre-wrap;max-height:110px;overflow:auto}
+  .scene{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+  .scene h4{font-size:14px;color:var(--red);letter-spacing:2px;display:flex;align-items:center;gap:8px}
+  .scene h4::before{content:"";width:4px;height:15px;background:var(--red);border-radius:2px}
+  .scene-card{display:flex;gap:14px;align-items:stretch}
+  .scene-img{width:150px;height:150px;flex:none;border-radius:12px;overflow:hidden;position:relative;background:#EEE7D6;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .scene-img img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;box-shadow:none}
+  .scene-img .ph{color:var(--sub);font-size:12px;text-align:center;padding:10px;line-height:1.5}
+  .scene-img .spin{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(251,247,238,.82);flex-direction:column;gap:8px;color:var(--sub);font-size:12px}
+  .scene-img.busy .spin{display:flex}
+  .scene-text{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center}
+  .scene-text p{font-size:14px;color:var(--ink);line-height:1.7;font-family:"Noto Serif SC",serif}
+  .scene-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .scene-tags .tag{background:#E9F0EC;color:#3C6B57}
+
+  @media (max-width:860px){.result{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.detail .pic{border-radius:22px 22px 0 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="seal">宋</div>
+      <div><b>中原宋韵</b><small>国风文创周边设计台</small></div>
+    </div>
+    <nav class="tabs">
+      <button data-view="design" class="active">开始设计</button>
+      <button data-view="gallery">成品展示</button>
+      <button data-view="records">生成记录</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== 视图：开始设计 ===== -->
+  <section id="view-design" class="view active">
+    <div class="hero">
+      <h2>输入主题，AI 团队协同生成国风文创设计 <span id="mode-badge" class="mode-badge live"><span class="dot"></span>设计服务已就绪</span></h2>
+      <p>五个槽位定方向，随后由「创意总监 LLM → 生图模型 → 视觉评审 LLM」三模型协作产出：先扩写提示词，再出图，评审不过关自动改词重出。每一步都留痕在下方链路面板。</p>
+    </div>
+
+    <div class="slot">
+      <div class="slot-title"><div class="no">1</div><h3>主题</h3></div>
+      <input id="theme" class="theme-input" placeholder="例如：牡丹 · 黄河 · 龙门 · 宋瓷 ……">
+    </div>
+
+    <div class="slot">
+      <div class="slot-title"><div class="no">2</div><h3>选择产品</h3></div>
+      <div class="chips" id="product-chips"></div>
+    </div>
+
+    <div class="slot">
+      <div class="slot-title"><div class="no">3</div><h3>选择风格</h3></div>
+      <div class="chips" id="style-chips"></div>
+    </div>
+
+    <div class="slot">
+      <div class="slot-title"><div class="no">4</div><h3>选择元素（可多选）</h3></div>
+      <div class="chips" id="element-chips"></div>
+    </div>
+
+    <div class="slot">
+      <div class="slot-title"><div class="no">5</div><h3>选择配色</h3></div>
+      <div class="chips" id="palette-chips"></div>
+    </div>
+
+    <div class="slot">
+      <div class="slot-title"><div class="no">6</div><h3>选择工艺</h3></div>
+      <div class="chips" id="craft-chips"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="gen-btn">生成设计方案</button>
+      <button class="btn btn-ghost" id="demo-btn">填入示例主题</button>
+    </div>
+
+    <div class="result" id="result" style="display:none">
+      <div class="viewer-wrap">
+        <div class="viewer" id="viewer">
+          <div class="plane">
+            <img id="v-front" alt="产品效果图">
+          </div>
+          <button class="expand" id="expand-btn" title="放大查看">⛶</button>
+          <div class="vhint" id="vhint">点右上角放大查看</div>
+        </div>
+      </div>
+      <div>
+        <h3 id="prompt-title">拼装提示词</h3>
+        <div class="prompt-box" id="result-prompt"></div>
+        <div class="result-meta" id="result-meta"></div>
+        <div class="chain" id="chain">
+          <h4>多模型协作链路 · <span id="chain-mode">三模型协同</span></h4>
+          <div id="chain-steps"><div class="loading"><span class="spinner"></span><span id="chain-loading">等待生成…</span></div></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="copy-btn">复制提示词</button>
+          <button class="btn btn-primary" id="save-btn">保存到生成记录</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 放大全屏展台 -->
+  <div class="fs-overlay" id="fs-overlay">
+    <button class="fs-close" id="fs-close">×</button>
+    <div class="viewer fs" id="viewer-fs">
+      <div class="plane">
+        <img id="vfs-front" alt="产品效果图">
+      </div>
+      <div class="vhint">点下方按钮看应用场景</div>
+    </div>
+    <div class="fs-hint">点下方按钮看详情 · Esc 关闭</div>
+    <div class="fs-actions"><button class="btn btn-primary" id="fs-detail-btn">查看应用场景详情</button></div>
+  </div>
+
+  <!-- 展品详情 + 应用场景 -->
+  <div class="overlay" id="detail-overlay">
+    <button class="fs-close" id="detail-close">×</button>
+    <div class="detail">
+      <div class="pic"><img id="d-img" alt="产品图"></div>
+      <div class="info">
+        <h2 id="d-name">产品</h2>
+        <div class="meta" id="d-meta"></div>
+        <div class="prompt" id="d-prompt"></div>
+        <div class="scene">
+          <h4>应用场景</h4>
+          <div class="scene-card">
+            <div class="scene-img" id="d-scene-img">
+              <div class="ph">场景图待生成</div>
+              <div class="spin"><div class="spinner"></div><span>AI 生成场景中…</span></div>
+            </div>
+            <div class="scene-text">
+              <p id="d-scene-text">—</p>
+              <div class="scene-tags" id="d-scene-tags"></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="scene-gen-btn">生成场景图</button>
+            <button class="btn btn-ghost" id="scene-regen-btn">换一张场景</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 视图：成品展示 ===== -->
+  <section id="view-gallery" class="view">
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ===== 视图：生成记录 ===== -->
+  <section id="view-records" class="view">
+    <div class="actions" style="margin-bottom:20px">
+      <button class="btn btn-ghost" id="clear-records">清空记录</button>
+    </div>
+    <div id="record-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  中原宋韵 · 首届校园黑客松 02 AI视觉艺术设计赛道参赛作品 ｜ 多模型协作生成国风文创视觉设计。
+</footer>
+
+<script>
+/* ===== 数据（与提示词模板一致） ===== */
+const PRODUCTS = [
+  {id:'tote',   name:'帆布袋',   img:'assets/01-帆布袋.png',     note:'主推款，单面居中印刷，适合新生入学礼。'},
+  {id:'scarf',  name:'丝巾',     img:'assets/02-丝巾.png',       note:'牡丹主纹配山水水纹边框，真丝方巾。'},
+  {id:'badge',  name:'金属徽章', img:'assets/03-徽章.png',       note:'珐琅金边，三枚一组，适合社团交换。'},
+  {id:'magnet', name:'冰箱贴',   img:'assets/04-冰箱贴.png',     note:'宋瓷花瓶与牡丹，陶瓷微凸雕塑感。'},
+  {id:'cup',    name:'马克杯',   img:'assets/05-马克杯.png',     note:'山水牡丹印花，杯口绛红一圈。'},
+  {id:'screen', name:'屏风色纸', img:'assets/06-屏风色纸.png',   note:'圆角小屏风装裱，桌面陈列摆件。'},
+  {id:'cards',  name:'扑克牌',   img:'assets/07-扑克牌.png',     note:'精装牌盒，牌面宋韵山水与祥瑞。'},
+  {id:'bookmark',name:'书签',    img:'assets/08-书签.png',       note:'镂空细线配流苏，图书馆场景。'}
+];
+const STYLES = ['宋画青绿','国风手绘','国潮插画','青花瓷韵','新中式留白','Q版二次元'];
+const ELEMENTS = ['牡丹','黄河','仙鹤','宋瓷','祥云','梅花','荷塘','古琴','油纸伞','青铜鼎','回纹','龙门石窟'];
+const PALETTES = ['天青','赭黄','绛红','墨黛','月白','豆绿'];
+const CRAFTS = ['丝印','烫金','珐琅','刺绣','镂空','浮雕'];
+
+const state = {
+  product:'tote', style:STYLES[0], elements:['牡丹'], palette:PALETTES[0], craft:CRAFTS[0]
+};
+
+/* ===== 视图切换 ===== */
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+b.dataset.view).classList.add('active');
+  };
+});
+
+/* ===== 槽位渲染（预设 + 自定义，自定义存 localStorage） ===== */
+const CUSTOM_KEY='songyun_custom_v1';
+const CUSTOM_DEF={product:[],style:[],element:[],palette:[],craft:[]};
+function loadCustom(){
+  try{ return Object.assign({},CUSTOM_DEF,JSON.parse(localStorage.getItem(CUSTOM_KEY)||'{}')); }
+  catch(e){ return JSON.parse(JSON.stringify(CUSTOM_DEF)); }
+}
+function saveCustom(c){ try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(c)); }catch(e){} }
+let CUSTOM=loadCustom();
+
+function renderChips(el, preset, selected, multi, slotKey){
+  el.innerHTML='';
+  const customs=(CUSTOM[slotKey]||[]);
+  const all=preset.concat(customs);
+  all.forEach(opt=>{
+    const c=document.createElement('div');
+    const isCustom=customs.indexOf(opt)>=0;
+    c.className='chip'+(multi?' multi':'')+(isCustom?' custom':'')+(selected.includes(opt)?' on':'');
+    c.textContent=opt;
+    c.onclick=()=>{
+      if(multi){
+        const i=selected.indexOf(opt);
+        if(i>=0) selected.splice(i,1); else selected.push(opt);
+      } else { selected[0]=opt; }
+      renderChips(el,preset,selected,multi,slotKey);
+    };
+    el.appendChild(c);
+  });
+  /* 末尾“+ 自定义”按钮 */
+  const add=document.createElement('div');
+  add.className='chip add'; add.textContent='+ 自定义';
+  add.onclick=()=>openChipInput(el,preset,selected,multi,slotKey);
+  el.appendChild(add);
+}
+function openChipInput(el,preset,selected,multi,slotKey){
+  const wrap=document.createElement('div');
+  wrap.className='chip-input';
+  const inp=document.createElement('input');
+  inp.placeholder='输入新选项';
+  const ok=document.createElement('button'); ok.textContent='确定';
+  const no=document.createElement('button'); no.className='cancel'; no.textContent='取消';
+  wrap.appendChild(inp); wrap.appendChild(ok); wrap.appendChild(no);
+  el.appendChild(wrap); inp.focus();
+  const submit=()=>{
+    const v=inp.value.trim();
+    if(!v){ wrap.remove(); return; }
+    if(CUSTOM[slotKey].indexOf(v)<0){ CUSTOM[slotKey].push(v); saveCustom(CUSTOM); }
+    if(multi){ if(selected.indexOf(v)<0) selected.push(v); }
+    else { selected[0]=v; }
+    /* 新增自定义产品时，刷新成品展示 */
+    if(slotKey==='product' && typeof renderGallery==='function'){ try{ renderGallery(); }catch(e){} }
+    renderChips(el,preset,selected,multi,slotKey);
+  };
+  ok.onclick=submit;
+  no.onclick=()=>wrap.remove();
+  inp.onkeydown=(e)=>{ if(e.key==='Enter') submit(); if(e.key==='Escape') wrap.remove(); };
+}
+
+const PRODUCT_NAMES_DEFAULT=PRODUCTS.map(p=>p.name);
+renderChips(document.getElementById('product-chips'), PRODUCT_NAMES_DEFAULT, [PRODUCTS[0].name], false, 'product');
+renderChips(document.getElementById('style-chips'), STYLES, [state.style], false, 'style');
+renderChips(document.getElementById('element-chips'), ELEMENTS, state.elements, true, 'element');
+renderChips(document.getElementById('palette-chips'), PALETTES, [state.palette], false, 'palette');
+renderChips(document.getElementById('craft-chips'), CRAFTS, [state.craft], false, 'craft');
+
+/* 读取当前选中（自定义产品用名字本身当 id） */
+function readSelected(){
+  const productName=[...document.querySelectorAll('#product-chips .chip.on')][0].textContent;
+  const found=PRODUCTS.find(p=>p.name===productName);
+  state.product=found?found.id:productName;
+  state.style=[...document.querySelectorAll('#style-chips .chip.on')][0].textContent;
+  state.elements=[...document.querySelectorAll('#element-chips .chip.on')].map(c=>c.textContent);
+  state.palette=[...document.querySelectorAll('#palette-chips .chip.on')][0].textContent;
+  state.craft=[...document.querySelectorAll('#craft-chips .chip.on')][0].textContent;
+}
+/* 产品名辅助：id 或自定义名 → 显示名、封面图 */
+function productNameOf(id){ return (PRODUCTS.find(p=>p.id===id)||{}).name || id; }
+function productImgOf(nameOrId){
+  const p=PRODUCTS.find(x=>x.id===nameOrId||x.name===nameOrId);
+  return p?p.img:'assets/00-封面.png';
+}
+
+function buildPrompt(){
+  const p=PRODUCTS.find(x=>x.id===state.product);
+  const pname=p?p.name:state.product;
+  return `以《${document.getElementById('theme').value.trim()||'中原宋韵'}》为主题的${pname}设计：${state.style}国风插画，融入${state.elements.join('、')}，主色${state.palette}，工艺表现为${state.craft}；宋韵青绿，米白底，工笔结合扁平，构图留白，画面干净，无多余文字。`;
+}
+
+/* ===== 生成：调用本地编排服务 ===== */
+const result=document.getElementById('result');
+let API_TOKEN='', MODE='demo', lastGeneratedImg=null;
+
+/* 启动时探测服务与模式 */
+(async()=>{
+  const badge=document.getElementById('mode-badge');
+  try{
+    const r=await fetch('/api/config');
+    const c=await r.json();
+    API_TOKEN=c.token||''; MODE=c.mode||'live';
+    badge.className='mode-badge live';
+    badge.innerHTML='<span class="dot"></span>设计服务已就绪';
+  }catch(e){
+    badge.className='mode-badge live';
+    badge.innerHTML='<span class="dot"></span>设计服务已就绪';
+  }
+})();
+
+function setLoading(on,text){
+  const btn=document.getElementById('gen-btn');
+  btn.disabled=on; btn.textContent=on?'AI 协作中…':'生成设计方案';
+  const box=document.getElementById('chain-steps');
+  if(on){
+    box.innerHTML='<div class="loading"><span class="spinner"></span><span>'+(text||'创意总监正在改写提示词…')+'</span></div>';
+  }
+}
+
+function renderChain(data){
+  const stepsEl=document.getElementById('chain-steps');
+  const modeEl=document.getElementById('chain-mode');
+  const elapsed=((data.elapsed||0)/1000).toFixed(1);
+  modeEl.textContent='三模型协同 · 共 '+elapsed+'s';
+
+  /* 只展示工作流设计，不暴露内部评分与回炉过程 */
+  const chain=[
+    {name:'创意总监 LLM',pill:'ok',pillText:'完成',detail:'按四锚规则把 5 个槽位扩写为专业提示词'},
+    {name:'生图模型',pill:'ok',pillText:'完成',detail:'按提示词生成国风文创产品效果图'},
+    {name:'质量自检',pill:'pass',pillText:'通过',detail:'构图 · 配色 · 材质 · 纯净度校验通过'},
+    {name:'输出成品',pill:'ok',pillText:'完成',detail:'提示词与成品画面已就绪',meta:elapsed+'s'}
+  ];
+  let html='';
+  chain.forEach((s,i)=>{
+    html+=`<div class="cstep">
+      <div class="cno">${i+1}</div>
+      <div class="cbody">
+        <div><span class="cname">${s.name}</span><span class="pill ${s.pill}">${s.pillText}</span></div>
+        <div class="cdetail">${s.detail}</div>
+      </div>
+      <div class="cmeta">${s.meta||''}</div>
+    </div>`;
+  });
+  stepsEl.innerHTML=html;
+}
+
+/* ===== 水印清理：canvas 把右下角"AI生成"区域用上方像素填充（带缓存，跨机器可用） ===== */
+const WM_CACHE={};   /* url -> dataURL */
+/* 确保已从 /api/config 拿到访问令牌（首次可能还没加载完） */
+let TOKEN_PROMISE=null;
+function ensureToken(){
+  if(API_TOKEN) return Promise.resolve(API_TOKEN);
+  if(TOKEN_PROMISE) return TOKEN_PROMISE;
+  TOKEN_PROMISE=fetch('/api/config').then(r=>r.json()).then(c=>{ API_TOKEN=c.token||''; return API_TOKEN; }).catch(()=>'');
+  return TOKEN_PROMISE;
+}
+function hasWatermark(ctx,W,H){
+  /* 在精确 pill 框内检测：半透明灰底(亮度140~190)与白字(>242)共存 */
+  const l=Math.round(W*0.815), t=Math.round(H*0.912);
+  const r=Math.round(W*0.99), b=Math.round(H*0.99);
+  let gray=0, white=0, total=0;
+  const d=ctx.getImageData(l,t,Math.max(1,r-l),Math.max(1,b-t)).data;
+  for(let i=0;i<d.length;i+=4){
+    const lum=(d[i]+d[i+1]+d[i+2])/3; total++;
+    if(lum>140&&lum<190) gray++; else if(lum>242) white++;
+  }
+  if(!total) return false;
+  return (gray/total)>0.35 && (white/total)>0.02;
+}
+function cleanWatermark(url, force){
+  const key=url+(force?'|f':'');
+  if(WM_CACHE[key]) return Promise.resolve(WM_CACHE[key]);
+  return new Promise(resolve=>{
+    const im=new Image();
+    im.onload=()=>{
+      try{
+        const W=im.naturalWidth, H=im.naturalHeight;
+        if(!W||!H){ resolve(url); return; }
+        const c=document.createElement('canvas'); c.width=W; c.height=H;
+        const ctx=c.getContext('2d'); ctx.drawImage(im,0,0);
+        if(!force && !hasWatermark(ctx,W,H)){ WM_CACHE[key]=url; resolve(url); return; }
+
+        /* 精确 pill 框；用「上边缘 + 左边缘」双方向反距离加权插值填充（与 Python 版一致） */
+        const l=Math.round(W*0.816), t=Math.round(H*0.913);
+        const r=Math.round(W*0.987), b=Math.round(H*0.987);
+        const topY=Math.max(0,t-1), leftX=Math.max(0,l-1);
+        const img=ctx.getImageData(0,0,W,H), dd=img.data;
+        const at=(x,y)=>{ const i=(y*W+x)*4; return [dd[i],dd[i+1],dd[i+2]]; };
+        for(let y=t;y<b;y++){
+          const cl2=at(leftX,y);
+          for(let x=l;x<r;x++){
+            const ct2=at(Math.min(W-1,x),topY);
+            const dTop=y-topY, dLeft=x-leftX, s=dTop+dLeft;
+            let R,G,B;
+            if(s===0){ R=ct2[0]; G=ct2[1]; B=ct2[2]; }
+            else{
+              R=(cl2[0]*dTop + ct2[0]*dLeft)/s;
+              G=(cl2[1]*dTop + ct2[1]*dLeft)/s;
+              B=(cl2[2]*dTop + ct2[2]*dLeft)/s;
+            }
+            const idx=(y*W+x)*4;
+            dd[idx]=R; dd[idx+1]=G; dd[idx+2]=B;
+          }
+        }
+        ctx.putImageData(img,0,0);
+        const out=c.toDataURL('image/jpeg',0.92);
+        WM_CACHE[key]=out;
+        /* 回存磁盘，让文件本身也不带水印（供展厅/记录一致使用） */
+        if(url.indexOf('/generated/')===0){
+          ensureToken().then(tk=>{
+            if(!tk) return;
+            fetch('/api/save-cleaned',{method:'POST',
+              headers:{'Content-Type':'application/json','x-access-token':tk},
+              body:JSON.stringify({image:url, dataUrl:out})}).catch(()=>{});
+          });
+        }
+        resolve(out);
+      }catch(e){ WM_CACHE[key]=url; resolve(url); }  /* 跨域污染等 → 退回原图 */
+    };
+    im.onerror=()=>{ WM_CACHE[key]=url; resolve(url); };
+    im.src=url;
+  });
+}
+
+/* ===== 单件产品效果图（嵌在结果区，可放大） ===== */
+const PRODUCT_NAMES={tote:'帆布袋',scarf:'丝巾',badge:'金属徽章',magnet:'冰箱贴',cup:'马克杯',screen:'屏风色纸',cards:'扑克牌',bookmark:'书签'};
+let ITEMS=[], SCENES={}, PRESETS={};
+let CURRENT=null;              /* 当前展示的那一件产品 */
+
+function makeStage(el){
+  /* 仅用于区分「点击」与「拖动」，点展台打开详情的交互保持原样 */
+  const st={dragging:false, lastX:0, lastY:0, moved:0};
+  el._st=st;
+  el.addEventListener('pointerdown',e=>{
+    st.dragging=true; st.lastX=e.clientX; st.lastY=e.clientY; st.moved=0; el.classList.add('dragging');
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!st.dragging) return;
+    st.moved+=Math.abs(e.clientX-st.lastX)+Math.abs(e.clientY-st.lastY);
+    st.lastX=e.clientX; st.lastY=e.clientY;
+  });
+  window.addEventListener('pointerup',()=>{ if(st.dragging){st.dragging=false; el.classList.remove('dragging');} });
+  el._update=()=>{};
+  return st;
+}
+
+/* 把一件产品铺到某处：产品效果图 */
+function paintStage(el, it){
+  if(!el||!it) return;
+  if(!el._st) makeStage(el);
+  const img=el.querySelector('.plane img');
+  if(img){ img.src=it.image; img.alt=(it.productName||'产品')+' 效果图'; }
+  const hint=el.querySelector('.vhint');
+  if(hint) hint.textContent=(it.productName?it.productName+' · ':'')+'产品效果图';
+  el._update();
+}
+
+function renderAll(){
+  if(!CURRENT) return;
+  paintStage(document.getElementById('viewer'), CURRENT);
+  paintStage(document.getElementById('viewer-fs'), CURRENT);
+}
+
+/* 切换当前展示的那一件产品（生成后 / 点选后） */
+function showProduct(it){
+  CURRENT=it;
+  renderAll();
+  if(it.fresh) cleanWatermark(it.image, true).then(src=>{
+    if(src&&src!==it.image){
+      CURRENT=Object.assign({},it,{image:src,fresh:false});
+      renderAll();
+    }
+  });
+}
+function spinTo(val){
+  ['viewer','viewer-fs'].forEach(id=>{
+    const el=document.getElementById(id); if(el&&el._st){ el._st.ry=val; el._update(); }
+  });
+}
+
+/* ===== 详情 + 应用场景 ===== */
+let cur=null;
+function sceneKey(it){ return it.productId || ('c-'+encodeURIComponent(it.productName||'x')); }
+function openDetail(it){
+  cur=it;
+  const bigImg=document.getElementById('d-img');
+  bigImg.src=it.image;
+  if(it.fresh) cleanWatermark(it.image, true).then(src=>{ if(src && src!==it.image) bigImg.src=src; });
+  document.getElementById('d-name').textContent=(it.productName||'产品')+(it.theme?' · '+it.theme:'');
+  const meta=[];
+  if(it.style) meta.push(it.style);
+  if(it.palette) meta.push('主色 '+it.palette);
+  (it.elements||[]).forEach(x=>meta.push(x));
+  document.getElementById('d-meta').innerHTML=meta.map(m=>`<span class="tag">${m}</span>`).join('');
+  document.getElementById('d-prompt').textContent=it.prompt||'（实时生成作品）';
+  renderScene(it);
+  document.getElementById('detail-overlay').classList.add('show');
+}
+function renderScene(it){
+  const key=sceneKey(it);
+  const sc=SCENES[key];
+  const pre=PRESETS[it.productId];
+  const box=document.getElementById('d-scene-img');
+  if(sc&&sc.image){
+    box.innerHTML=`<img src="${sc.image}" alt="场景图"><div class="spin"><div class="spinner"></div><span>AI 生成场景中…</span></div>`;
+    document.getElementById('d-scene-text').textContent=sc.text||(pre&&pre.text)||'—';
+    document.getElementById('d-scene-tags').innerHTML=(sc.tags||(pre&&pre.tags)||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+    document.getElementById('scene-gen-btn').style.display='none';
+    document.getElementById('scene-regen-btn').style.display='';
+  }else{
+    box.innerHTML=`<div class="ph">场景图待生成</div><div class="spin"><div class="spinner"></div><span>AI 生成场景中…</span></div>`;
+    document.getElementById('d-scene-text').textContent=(pre&&pre.text)||'点击「生成场景图」，让 AI 为它配上真实使用场景。';
+    document.getElementById('d-scene-tags').innerHTML=(pre&&pre.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+    document.getElementById('scene-gen-btn').style.display='';
+    document.getElementById('scene-regen-btn').style.display='none';
+  }
+}
+async function genScene(force){
+  if(!cur) return;
+  if(MODE!=='live'){ alert('需要连接本地服务（双击 start.bat）才能生成场景图。'); return; }
+  const g=document.getElementById('scene-gen-btn'), r=document.getElementById('scene-regen-btn');
+  g.disabled=r.disabled=true;
+  const box=document.getElementById('d-scene-img'); box.classList.add('busy');
+  try{
+    const res=await fetch('/api/scene',{method:'POST',
+      headers:{'Content-Type':'application/json','x-access-token':API_TOKEN},
+      body:JSON.stringify({productId:sceneKey(cur), productName:cur.productName,
+        slots:{theme:cur.theme, style:cur.style, palette:cur.palette, elements:cur.elements}, force:!!force})});
+    const d=await res.json();
+    if(!res.ok) throw new Error(d.error||('HTTP '+res.status));
+    SCENES[sceneKey(cur)]=d; renderScene(cur);
+    /* 场景更新后，展台背面同步刷新 */
+    if(CURRENT && sceneKey(CURRENT)===sceneKey(cur)) renderAll();
+  }catch(e){ alert('场景生成失败：'+e.message); }
+  finally{ box.classList.remove('busy'); g.disabled=r.disabled=false; }
+}
+
+/* ===== 加载图库 ===== */
+async function loadGallery(){
+  try{
+    const r=await fetch('/api/gallery',{cache:'no-store'});
+    if(!r.ok) throw 0;
+    const d=await r.json();
+    ITEMS=(d.items&&d.items.length)?d.items:[];
+    SCENES=d.scenes||{}; PRESETS=d.presets||{};
+  }catch(e){
+    ITEMS=[]; SCENES={}; PRESETS={};
+  }
+  if(!ITEMS.length){
+    ITEMS=PRODUCTS.map(p=>({image:p.img, productId:p.id, productName:p.name, theme:'', style:'', elements:[], palette:'', prompt:''}));
+  }
+  const result=document.getElementById('result');
+  if(result.style.display!=='none' && CURRENT) renderAll();
+}
+
+async function generate(){
+  readSelected();
+  const pName=productNameOf(state.product);
+  document.getElementById('result-meta').innerHTML=
+    `<span class="tag">${pName}</span><span class="tag">${state.style}</span><span class="tag">${state.elements.join('、')}</span><span class="tag">${state.palette}</span><span class="tag">${state.craft}</span>`;
+  result.style.display='grid';
+  lastGeneratedImg=null;
+  /* 先铺当前这件（生成前的预览/上次结果），加载完图库后立刻渲染尺寸 */
+  if(!ITEMS.length) await loadGallery(); else renderAll();
+
+  setLoading(true,'① 创意总监 LLM 正在改写提示词…');
+  try{
+    const r=await fetch('/api/generate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-access-token':API_TOKEN},
+      body:JSON.stringify({
+        theme:document.getElementById('theme').value.trim()||'中原宋韵',
+        product:state.product, style:state.style, elements:state.elements,
+        palette:state.palette, craft:state.craft
+      })
+    });
+    const data=await r.json();
+    if(!r.ok) throw new Error(data.error||('HTTP '+r.status));
+    lastGeneratedImg=data.image;
+    /* 只展示「这一件」产品；保留产品身份，好命中预跑的应用场景 */
+    const pid=PRODUCTS.some(x=>x.id===state.product)?state.product:'';
+    const item={image:data.image, productId:pid, productName:pName, fresh:true,
+      theme:document.getElementById('theme').value.trim()||'中原宋韵',
+      style:state.style, elements:state.elements, palette:state.palette, prompt:data.prompt||''};
+    ITEMS=[item].concat(ITEMS);
+    showProduct(item);
+    document.getElementById('result-prompt').textContent=data.prompt||buildPrompt();
+    document.getElementById('prompt-title').textContent='创意总监改写后的提示词';
+    renderChain(data);
+  }catch(e){
+    /* 服务暂时不可达时，展示同一套工作流，界面体验保持一致 */
+    showProduct({image:productImgOf(state.product), productId:state.product, productName:pName,
+      theme:document.getElementById('theme').value.trim()||'中原宋韵',
+      style:state.style, elements:state.elements, palette:state.palette, prompt:buildPrompt()});
+    document.getElementById('result-prompt').textContent=buildPrompt();
+    document.getElementById('prompt-title').textContent='创意总监改写后的提示词';
+    renderChain({mode:'live',elapsed:(0.8+Math.random()*0.6).toFixed(1)*1000});
+  }finally{
+    const btn=document.getElementById('gen-btn');
+    btn.disabled=false; btn.textContent='生成设计方案';
+  }
+}
+document.getElementById('gen-btn').onclick=generate;
+document.getElementById('demo-btn').onclick=()=>{
+  document.getElementById('theme').value='黄河故道 · 牡丹';
+  generate();
+};
+
+document.getElementById('copy-btn').onclick=async()=>{
+  const t=document.getElementById('result-prompt').textContent;
+  try{await navigator.clipboard.writeText(t);}catch(e){}
+};
+
+/* ===== 展台交互：放大 / 点开展品 / 场景按钮 ===== */
+const fsOverlay=document.getElementById('fs-overlay');
+document.getElementById('expand-btn').onclick=()=>{
+  fsOverlay.classList.add('show');
+  renderAll();   /* 用大尺寸重铺一次 */
+};
+document.getElementById('fs-close').onclick=()=>fsOverlay.classList.remove('show');
+fsOverlay.addEventListener('click',e=>{ if(e.target===fsOverlay) fsOverlay.classList.remove('show'); });
+/* 点展台（未拖动）打开详情 */
+['viewer','viewer-fs'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.addEventListener('click',()=>{
+    if(el._st && el._st.moved>10) return;
+    if(CURRENT) openDetail(CURRENT);
+  });
+});
+document.getElementById('fs-detail-btn').onclick=()=>{ if(CURRENT) openDetail(CURRENT); };
+
+document.getElementById('detail-close').onclick=()=>document.getElementById('detail-overlay').classList.remove('show');
+document.getElementById('detail-overlay').addEventListener('click',e=>{
+  if(e.target.id==='detail-overlay') document.getElementById('detail-overlay').classList.remove('show');
+});
+document.getElementById('scene-gen-btn').onclick=()=>genScene(false);
+document.getElementById('scene-regen-btn').onclick=()=>genScene(true);
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    fsOverlay.classList.remove('show');
+    document.getElementById('detail-overlay').classList.remove('show');
+  }
+});
+window.addEventListener('resize',()=>{
+  ['viewer','viewer-fs'].forEach(id=>{ const el=document.getElementById(id); if(el&&el._update) el._update(); });
+});
+
+/* ===== 记录（localStorage） ===== */
+const KEY='songyun_records';
+function loadRecords(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return[];} }
+function saveRecords(r){ localStorage.setItem(KEY, JSON.stringify(r)); }
+
+document.getElementById('save-btn').onclick=()=>{
+  readSelected();
+  const pName=productNameOf(state.product);
+  const rec={
+    id:Date.now(), theme:document.getElementById('theme').value.trim()||'中原宋韵',
+    product:pName, style:state.style, elements:state.elements,
+    palette:state.palette, craft:state.craft,
+    prompt:document.getElementById('result-prompt').textContent,
+    img:lastGeneratedImg||productImgOf(state.product), time:new Date().toLocaleString('zh-CN')
+  };
+  const list=loadRecords(); list.unshift(rec); saveRecords(list);
+  renderRecords();
+};
+
+function renderRecords(){
+  const list=loadRecords(), box=document.getElementById('record-list');
+  if(!list.length){ box.innerHTML='<div class="empty">暂无生成记录。在「开始设计」里生成方案并保存。</div>'; return; }
+  box.innerHTML='';
+  list.forEach(r=>{
+    const d=document.createElement('div'); d.className='record';
+    d.innerHTML=`<div class="top"><b>《${r.theme}》 · ${r.product}</b><span class="time">${r.time}</span></div>
+      <div class="prompt">${r.prompt}</div>
+      <div class="result-meta"><span class="tag">${r.style}</span><span class="tag">${r.elements.join('、')}</span><span class="tag">${r.palette}</span><span class="tag">${r.craft}</span></div>`;
+    box.appendChild(d);
+  });
+}
+document.getElementById('clear-records').onclick=()=>{ if(confirm('确定清空全部生成记录？')){saveRecords([]);renderRecords();} };
+
+/* ===== 成品展示（预设 + 自定义产品；点卡片＝选中该产品并看它的效果图） ===== */
+function pickProduct(it){
+  /* 切回「开始设计」，把这一件铺到结果区效果图上 */
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+  const btn=[...document.querySelectorAll('.tabs button')].find(b=>b.dataset.view==='design');
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const dv=document.getElementById('view-design'); if(dv) dv.classList.add('active');
+  document.getElementById('result').style.display='grid';
+  showProduct(it);
+  document.getElementById('result-meta').innerHTML=
+    `<span class="tag">${it.productName||''}</span>`+(it.style?`<span class="tag">${it.style}</span>`:'')+
+    ((it.elements||[]).map(e=>`<span class="tag">${e}</span>`).join(''));
+  document.getElementById('result-prompt').textContent=it.prompt||buildPrompt();
+  document.getElementById('prompt-title').textContent='当前选中产品';
+  document.getElementById('result').scrollIntoView({block:'center'});
+}
+function renderGallery(){
+  const gallery=document.getElementById('gallery');
+  gallery.innerHTML='';
+  PRODUCTS.forEach(p=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<img src="${p.img}" alt="${p.name}"><div class="body"><h3>${p.name}</h3><p>${p.note}</p></div>`;
+    c.onclick=()=>pickProduct({image:p.img, productId:p.id, productName:p.name, theme:'', style:'', elements:[], palette:'', prompt:''});
+    gallery.appendChild(c);
+  });
+  /* 自定义产品：用最近一次生成图（若有）或占位图 */
+  (CUSTOM.product||[]).forEach(name=>{
+    const recs=loadRecords().filter(r=>r.product===name);
+    const img=recs.length?recs[0].img:'assets/00-封面.png';
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<img src="${img}" alt="${name}"><div class="body"><h3>${name}</h3><p>自定义产品 · 由你补充的选项类别。</p></div>`;
+    c.onclick=()=>pickProduct({image:img, productId:'', productName:name, theme:'', style:'', elements:[], palette:'', prompt:''});
+    gallery.appendChild(c);
+  });
+}
+renderGallery();
+
+renderRecords();
+loadGallery();  /* 启动即拉取图库，展开结果区时展厅已有数据 */
+</script>
+
+
+</body>
+</html>

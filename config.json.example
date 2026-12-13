@@ -1,0 +1,24 @@
+{
+  "port": 8787,
+  "rateLimitPerMinute": 12,
+  "showInternalLog": false,
+  "llm": {
+    "enabled": true,
+    "baseURL": "https://open.bigmodel.cn/api/paas/v4",
+    "apiKey": "",
+    "model": "glm-4.6v-flash"
+  },
+  "image": {
+    "baseURL": "https://open.bigmodel.cn/api/paas/v4",
+    "apiKey": "",
+    "model": "cogview-4",
+    "size": "1024x1024"
+  },
+  "critic": {
+    "enabled": true,
+    "visionModel": "glm-4.6v-flash",
+    "threshold": 8,
+    "maxRetry": 2
+  },
+  "fallbackImage": "assets/01-帆布袋.png"
+}

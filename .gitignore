@@ -1,0 +1,17 @@
+# 密钥与本地配置（切勿提交）
+config.json
+
+# 打包运行时（体积大，按需自行下载 Node.js）
+runtime/
+
+# 依赖与日志
+node_modules/
+*.log
+server.out.log
+server.err.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
